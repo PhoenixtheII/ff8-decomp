@@ -38,9 +38,9 @@ void func_801E2800(s32 ctx, s32 i, s32 unused, MenuSlot *slot) {
     s32 tableIdx;
     s32 y = (i % 11) * 13 + 0x42;
 
-    lookup   = slot->angle;
+    lookup = slot->angle;
     tableIdx = lookup / 64;
-    lookup   = g_menuEasingTable[tableIdx];
+    lookup = g_menuEasingTable[tableIdx];
     func_801F0A78(ctx, 0, unused, 120 * (lookup * 2) / 4096 + 0xAD, y);
 }
 
@@ -106,9 +106,9 @@ void func_801E2990(void) {
     u8 *out = D_801E3DA4;
     D_801E3DB8 = 0;
     {
-        ShopData   *gf     = g_gameState.shops;
-        s32         i      = 0;
-        GameState  *gs     = &g_gameState;
+        ShopData   *gf = g_gameState.shops;
+        s32         i = 0;
+        GameState  *gs = &g_gameState;
         u8         *filter = D_801E3D70;
 
         do {

@@ -2374,7 +2374,7 @@ static void func_800AB06C(void) {
         slot++;
     }
     if (slot < &D_800D9CB0[64]) {
-        slot->kind  = 11;
+        slot->kind = 11;
         slot->count = 0;
         slot->limit = kp->limit;
         slot->scale = PARTICLE_SCALE_ONE;
@@ -2482,10 +2482,10 @@ void func_800AB2D4(VECTOR *pos) {
             slot++;
         }
         if (slot < &D_800D9CB0[64]) {
-            slot->kind  = 0xE;
+            slot->kind = 0xE;
             slot->count = 0;
             slot->limit = kp->limit;
-            slot->scale  = PARTICLE_SCALE_ONE;
+            slot->scale = PARTICLE_SCALE_ONE;
             slot->pos.vx = local_pos.vx;
             slot->pos.vy = local_pos.vy;
             slot->pos.vz = local_pos.vz;

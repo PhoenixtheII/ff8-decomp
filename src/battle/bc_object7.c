@@ -252,7 +252,7 @@ void func_800AF7C4(void) {
         character = &g_battleChars.chars[i];
         
         for (j = 0; j < 32; j++) {
-            temp_a3->magic[j].magicId  = character->magicArgs[j].id;
+            temp_a3->magic[j].magicId = character->magicArgs[j].id;
             temp_a3->magic[j].quantity = character->magicArgs[j].count;
         }
         

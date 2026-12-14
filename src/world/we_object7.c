@@ -156,7 +156,7 @@ s32 func_800B7080(s32 idx, s32 count) {
         count = e->count - (count + one);
     }
 
-    cmds  = D_800C5C44;
+    cmds = D_800C5C44;
     pairs = D_800C5984;
     modes = D_800D23D8;
 

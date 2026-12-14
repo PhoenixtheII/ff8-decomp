@@ -1270,23 +1270,23 @@ void func_800A246C(void) {
     POLY_FT4 *pf4;
 
     D_800C9E88[0].gt3.base = WORLD_PRIM_GT3_BASE;
-    D_800C9E88[0].gt3.cur  = WORLD_PRIM_GT3_BASE;
+    D_800C9E88[0].gt3.cur = WORLD_PRIM_GT3_BASE;
     D_800C9E88[1].gt3.base = WORLD_PRIM_GT3_MID;
-    D_800C9E88[1].gt3.cur  = WORLD_PRIM_GT3_MID;
-    D_800C9E88[0].gt3.end  = WORLD_PRIM_GT3_MID;
-    D_800C9E88[1].gt3.end  = WORLD_PRIM_GT3_TOP;
+    D_800C9E88[1].gt3.cur = WORLD_PRIM_GT3_MID;
+    D_800C9E88[0].gt3.end = WORLD_PRIM_GT3_MID;
+    D_800C9E88[1].gt3.end = WORLD_PRIM_GT3_TOP;
     D_800C9E88[0].ft3.base = WORLD_PRIM_FT3_BASE;
-    D_800C9E88[0].ft3.cur  = WORLD_PRIM_FT3_BASE;
+    D_800C9E88[0].ft3.cur = WORLD_PRIM_FT3_BASE;
     D_800C9E88[1].ft3.base = WORLD_PRIM_FT3_MID;
-    D_800C9E88[1].ft3.cur  = WORLD_PRIM_FT3_MID;
-    D_800C9E88[0].ft3.end  = WORLD_PRIM_FT3_MID;
-    D_800C9E88[1].ft3.end  = WORLD_PRIM_FT3_TOP;
+    D_800C9E88[1].ft3.cur = WORLD_PRIM_FT3_MID;
+    D_800C9E88[0].ft3.end = WORLD_PRIM_FT3_MID;
+    D_800C9E88[1].ft3.end = WORLD_PRIM_FT3_TOP;
     D_800C9E88[0].ft4.base = WORLD_PRIM_FT4_BASE;
-    D_800C9E88[0].ft4.cur  = WORLD_PRIM_FT4_BASE;
+    D_800C9E88[0].ft4.cur = WORLD_PRIM_FT4_BASE;
     D_800C9E88[1].ft4.base = WORLD_PRIM_FT4_MID;
-    D_800C9E88[1].ft4.cur  = WORLD_PRIM_FT4_MID;
-    D_800C9E88[0].ft4.end  = WORLD_PRIM_FT4_MID;
-    D_800C9E88[1].ft4.end  = WORLD_PRIM_FT4_TOP;
+    D_800C9E88[1].ft4.cur = WORLD_PRIM_FT4_MID;
+    D_800C9E88[0].ft4.end = WORLD_PRIM_FT4_MID;
+    D_800C9E88[1].ft4.end = WORLD_PRIM_FT4_TOP;
 
     for (i = 0; i < 2; i++) {
         bank = &D_800C9E88[i];
@@ -3344,7 +3344,7 @@ static s32 func_800A5B48(void) {
             node->sectionIdx = k;
         } else {
             p = D_800CA030;
-            for (;;) {
+            while (1) {
                 q = &D_800C9EF0[0];
                 while (q != NULL) {
                     if (p->id == q->id) {
@@ -3768,7 +3768,7 @@ s32 func_800A629C(WorldObject *target) {
  * Divides @p val by 128 (signed) into quotient @c q and remainder @c r, then
  * splits each further by 4:
  *   - @c *coarse = (q/4)*32 + r/4    — 7-bit high portions joined
- *   - @c *fine   = (q%4)*4  + r%4    — 4-bit low portions joined
+ *   - @c *fine = (q%4)*4  + r%4    — 4-bit low portions joined
  *
  * Likely a packed grid-cell / tile-offset decomposition where the coarse
  * output identifies a 32-step bucket and the fine output carries the

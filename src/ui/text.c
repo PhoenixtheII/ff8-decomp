@@ -221,7 +221,7 @@ static s32 measureText(u8 *s, s32 flag) {
     s32 maxLines = 1;
     s32 height;
 
-    for (;;) {
+    while (1) {
         s32 c = *s++;
         if (c == 0) {
             if (maxWidth < width) {
@@ -469,7 +469,7 @@ TSPRT *drawDecodedText(P_TAG *ot, TSPRT *p, s32 x, s32 y, u8 *str, s32 colour) {
     if (y < -8) { /* above the screen */
         return p;
     }
-    for (;;) {
+    while (1) {
         c = *str++;
         if (c == MSG_NEWLINE) {
             x = startX;
@@ -585,7 +585,7 @@ u8 *drawMessageText(P_TAG *ot, s32 x, s32 y, u8 *str) {
 
     /* str is tested here and at the top of the loop, as in drawDialogText. */
     if (str != NULL) {
-        for (;;) {
+        while (1) {
             if (str == NULL) {
                 goto end;
             }
@@ -594,7 +594,7 @@ u8 *drawMessageText(P_TAG *ot, s32 x, s32 y, u8 *str) {
             str = nextMessageLine(str);
 
             s = buf;
-            for (;;) {
+            while (1) {
                 c = *s++;
                 if (c >= 0x19) {
                     if (c >= 0x20) { /* one-byte glyph */
@@ -712,7 +712,7 @@ void drawDialogText(P_TAG *ot, Dialog *entry) {
      * The loop is left through goto: with break, gcc rotates the test to the
      * bottom, which the original does not do (98.48%). */
     if (str != NULL) {
-        for (;;) {
+        while (1) {
             if (str == NULL) {
                 goto end;
             }
@@ -727,7 +727,7 @@ void drawDialogText(P_TAG *ot, Dialog *entry) {
             line++;
 
             s = buf;
-            for (;;) {
+            while (1) {
                 c = *s++;
                 if (c >= 0x19) {
                     if (c >= 0x20) { /* one-byte glyph */

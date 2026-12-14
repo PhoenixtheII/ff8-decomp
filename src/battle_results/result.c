@@ -120,7 +120,7 @@ void switchToResultsThread(void) {
  * back to the main thread, repeat. Never returns.
  */
 static void resultsThreadMain(void) {
-    for (;;) {
+    while (1) {
         stepResultsThread();
         switchThread(0);
     }

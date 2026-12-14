@@ -721,9 +721,9 @@ void func_800A3054(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     BattleUnkDE8* temp_v0;
 
     temp_v0 = &D_800ED148.arrayDE8[1][D_800ED148.unk1302][1];
-    temp_v0->link.fwd  = arg0;
-    temp_v0->link.bwd  = arg1;
-    temp_v0->unk4      = arg2;
+    temp_v0->link.fwd = arg0;
+    temp_v0->link.bwd = arg1;
+    temp_v0->unk4 = arg2;
     temp_v0->link.unk2 = arg3;
     temp_v0->link.unk3 = 0;
     temp_v0->unk6[0]   = arg4;
@@ -1527,7 +1527,7 @@ void func_800A47E4(s32 arg0) {
 
 s32 func_800A4844(s32 arg0) {
     s32 status = D_800ED148.entities[arg0].status;
-    s32 flags  = D_800ED148.entities[arg0].flags;
+    s32 flags = D_800ED148.entities[arg0].flags;
     
     if((status & 0x25) || (flags & 0x02004009)) {
         return 0;
@@ -2204,9 +2204,9 @@ void func_800A59AC(s32 arg0, s16 arg1, s32 arg2) {
         temp_v1 = &D_800ED148.arrayDE8[0][func_8009B2A4(D_800ED148.unkD64[0], &D_800ED148.unk1100[0], 11)][0];
     }
     
-    temp_v1->link.fwd  = arg0;
-    temp_v1->link.bwd  = 255;
-    temp_v1->unk4      = arg1;
+    temp_v1->link.fwd = arg0;
+    temp_v1->link.bwd = 255;
+    temp_v1->unk4 = arg1;
     temp_v1->link.unk2 = 0;
     temp_v1->unk6[2]   = 0;
     temp_v1->unk6[1]   = 0;
@@ -2325,11 +2325,11 @@ void func_800A5C48(InternalStruct* arg0) {
         D_800ED148.arrayDE8[var_s3][D_800E3CE8][var_s2].unk6[var_s5] = p->unk0;
         
         temp_v1_3 = &D_800ED148.arrayDE8[var_s3][D_800E3CE8][var_s2];
-        temp_v1_3->link.fwd     = p->unk2;
-        temp_v1_3->link.bwd     = p->unk3;
-        temp_v1_3->unk4         = p->unk4;
-        temp_v1_3->link.unk2    = p->unk5;
-        temp_v1_3->link.unk3    = p->unk6;
+        temp_v1_3->link.fwd = p->unk2;
+        temp_v1_3->link.bwd = p->unk3;
+        temp_v1_3->unk4 = p->unk4;
+        temp_v1_3->link.unk2 = p->unk5;
+        temp_v1_3->link.unk3 = p->unk6;
 
         p->unk7 = 0;
     }

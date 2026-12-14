@@ -218,7 +218,7 @@ void func_80098378(s32 mode, s32 x, s32 y, s32 width, s32 height) {
  */
 void func_80098440(s32 brightness, s32 mode, RECT *rect) {
     DispCtx  *dc = &g_introDispCtx;
-    TILE     *tiles  = dc->tiles;
+    TILE     *tiles = dc->tiles;
     DR_TPAGE *tpages;
 
     SetTile(&tiles[dc->currBuf]);
@@ -228,8 +228,8 @@ void func_80098440(s32 brightness, s32 mode, RECT *rect) {
     tiles[dc->currBuf].b0 = brightness;
     tiles[dc->currBuf].x0 = rect->x;
     tiles[dc->currBuf].y0 = rect->y;
-    tiles[dc->currBuf].w  = rect->w;
-    tiles[dc->currBuf].h  = rect->h;
+    tiles[dc->currBuf].w = rect->w;
+    tiles[dc->currBuf].h = rect->h;
     AddPrim(&dc->ot[dc->currBuf], &tiles[dc->currBuf]);
 
     tpages = dc->drTPages;

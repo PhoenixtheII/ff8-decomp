@@ -53,21 +53,21 @@ TSPRT *drawCardOverlaySprite(CardAnimNode *node, s32 variant, void *ot, TSPRT *o
     s32 i = 0;
 
     do {
-        out->tag      = 0x05000000;
+        out->tag = 0x05000000;
         out->drawMode = 0xE100060C;
         *(u32 *)&out->r0 = 0x64808080;
         out->x0 = (u16)node->mat.t[0] + 0xB4;
         {
             s32 y0 = (u16)node->mat.t[1];
-            out->w  = 24;
-            out->h  = 16;
+            out->w = 24;
+            out->h = 16;
             out->y0 = y0 + 0x68;
         }
         if (variant > 0) {
-            out->u0   = 0;
+            out->u0 = 0;
             out->clut = 0x3A80;
         } else {
-            out->u0   = 24;
+            out->u0 = 24;
             out->clut = 0x3AC0;
         }
         out->v0 = 0x48;
@@ -187,11 +187,11 @@ void setupTripleTriadHands(void) {
             node = (CardObjectCtl *)allocObjNode(g_cardObjList, (ObjNodeFn)updateCardObject);
             node->entry = entity;
             entity->cardId = hand[slot];
-            entity->state      = CARD_FX_IDLE;
-            entity->initFlags  = TT_SHOW_ELEMENT | TT_USE_STATS | player;
-            entity->groupId    = player;
-            entity->fieldD     = 0;
-            entity->priority   = slot;
+            entity->state = CARD_FX_IDLE;
+            entity->initFlags = TT_SHOW_ELEMENT | TT_USE_STATS | player;
+            entity->groupId = player;
+            entity->fieldD = 0;
+            entity->priority = slot;
             entity->posData[0] = 0;
             if ((g_tripleTriadRules & TT_RULE_OPEN) == 0 && *playerType == 3) {
                 entity->posData[1] = 0x800;
@@ -199,12 +199,12 @@ void setupTripleTriadHands(void) {
                 entity->posData[1] = 0;
             }
             entity->field18 = 0;
-            entity->offX    = 0;
-            entity->offY    = 0;
-            entity->offZ    = 0;
+            entity->offX = 0;
+            entity->offY = 0;
+            entity->offZ = 0;
             entity->offSort = 0;
-            entity->angle   = 0;
-            entity->flags   = 1;
+            entity->angle = 0;
+            entity->flags = 1;
             entity++;
         }
     }
@@ -650,7 +650,7 @@ void updateTriadMenu(void) {
 
     if (g_substatePhase == TT_SUBPHASE_ACTIVE) {
         s32   idx = g_activeSubstate * 4;
-        void *p   = &D_801D3340[g_activeSubstate];
+        void *p = &D_801D3340[g_activeSubstate];
 
         switch (g_activeSubstate) {
         case TT_SUBSTATE_NONE: break;
@@ -918,7 +918,7 @@ void animateCardEffect(TripleTriadCardObject *entity) {
             entity->offSort = -9;
             entity->posData[0] = (D_80182D10[state].vx * t) >> 12;
             entity->posData[1] = (D_80182D10[state].vy * t) >> 12;
-            entity->field18   = (D_80182D10[state].vz * t) >> 12;
+            entity->field18 = (D_80182D10[state].vz * t) >> 12;
         } else {
             field02 -= 25;
             if (field02 < 5) {
@@ -975,7 +975,7 @@ u8 *drawCardEffectQuad(CardAnimNode *node, s32 angle, void *ot, u8 *primBuf) {
         }
     }
 
-    poly->tag  = 0x08000000;
+    poly->tag = 0x08000000;
     poly->code = 0x3A;
 
     poly->x0 = poly->x2 = (u16)node->mat.t[0] + 0xA1;
@@ -1189,7 +1189,7 @@ s32 applyBasicCapture(TripleTriadBoard *board) {
                 continue;
 
             cellOwner = cell->owner;
-            cellCard  = &g_tripleTriadCardStats[cell->cardId];
+            cellCard = &g_tripleTriadCardStats[cell->cardId];
 
             for (dir = 0; dir < TT_DIR_COUNT; dir++) {
                 dirOffset = &g_tripleTriadDirectionOffsets[dir];
@@ -1203,10 +1203,10 @@ s32 applyBasicCapture(TripleTriadBoard *board) {
                 if (neighbor->owner == cellOwner)
                     continue;
 
-                myEdge  = cellCard->sides[dir];
+                myEdge = cellCard->sides[dir];
                 cellMod = cell->elementMod;
                 nbrEdge = neighborCard->sides[dir ^ 1];
-                nbrMod  = neighbor->elementMod;
+                nbrMod = neighbor->elementMod;
 
                 if (!((myEdge + cellMod) > (nbrEdge + nbrMod)))
                     continue;
@@ -1255,9 +1255,9 @@ s32 applySameRule(TripleTriadBoard *board) {
             if (!(cell->flags & TT_CELL_JUST_PLACED))
                 continue;
 
-            cellOwner   = cell->owner;
+            cellOwner = cell->owner;
             myCardStats = &g_tripleTriadCardStats[cell->cardId];
-            matchCount  = 0;
+            matchCount = 0;
 
             for (dir = 0; dir < TT_DIR_COUNT; dir++) {
                 dirOffset = &g_tripleTriadDirectionOffsets[dir];
@@ -1277,8 +1277,8 @@ s32 applySameRule(TripleTriadBoard *board) {
                 if (!(neighbor->flags & TT_CELL_OCCUPIED))
                     continue;
 
-                neighborStats        = &g_tripleTriadCardStats[neighbor->cardId];
-                myEdge               = myCardStats->sides[dir];
+                neighborStats = &g_tripleTriadCardStats[neighbor->cardId];
+                myEdge = myCardStats->sides[dir];
                 neighborOpposingEdge = neighborStats->sides[dir ^ 1];
 
                 if (myEdge == neighborOpposingEdge) {
@@ -1303,7 +1303,7 @@ s32 applySameRule(TripleTriadBoard *board) {
                 if (neighbor->owner == cellOwner)
                     continue;
 
-                myEdge               = myCardStats->sides[dir];
+                myEdge = myCardStats->sides[dir];
                 neighborOpposingEdge = neighborStats->sides[dir ^ 1];
 
                 if (myEdge < neighborOpposingEdge)

@@ -32,8 +32,8 @@ void func_80098314(void) {
     SetDefDispEnv(&g_dispEnvs[0], 512, 0, 320, 224);
     SetDefDispEnv(&g_dispEnvs[1],   0, 0, 320, 224);
 
-    g_drawEnvs[0].dtd  = 1;
-    g_drawEnvs[1].dtd  = 1;
+    g_drawEnvs[0].dtd = 1;
+    g_drawEnvs[1].dtd = 1;
     g_drawEnvs[0].isbg = 0;
     g_drawEnvs[1].isbg = 0;
 
@@ -1653,17 +1653,17 @@ void func_8009BB18(void) {
 
     if (g_fieldContext.entityIndex[2] != 0xFF) {
         angle = (D_8005F144 - D_8005F11A) & FIELD_PATH_RING_MASK;
-        g_fieldActors[g_fieldContext.entityIndex[2]].posX   = D_80070A60[angle].x << 12;
-        g_fieldActors[g_fieldContext.entityIndex[2]].posY   = D_80070A60[angle].y << 12;
-        g_fieldActors[g_fieldContext.entityIndex[2]].posZ   = D_80070A60[angle].z << 12;
+        g_fieldActors[g_fieldContext.entityIndex[2]].posX = D_80070A60[angle].x << 12;
+        g_fieldActors[g_fieldContext.entityIndex[2]].posY = D_80070A60[angle].y << 12;
+        g_fieldActors[g_fieldContext.entityIndex[2]].posZ = D_80070A60[angle].z << 12;
         g_fieldActors[g_fieldContext.entityIndex[2]].triIdx = D_80070A60[angle].unk6;
         g_fieldActors[g_fieldContext.entityIndex[2]].unk258 = D_80070A60[angle].unk8;
     }
     if (g_fieldContext.entityIndex[1] != 0xFF) {
         angle = (D_8005F144 - D_8005F118) & FIELD_PATH_RING_MASK;
-        g_fieldActors[g_fieldContext.entityIndex[1]].posX   = D_80070760[angle].x << 12;
-        g_fieldActors[g_fieldContext.entityIndex[1]].posY   = D_80070760[angle].y << 12;
-        g_fieldActors[g_fieldContext.entityIndex[1]].posZ   = D_80070760[angle].z << 12;
+        g_fieldActors[g_fieldContext.entityIndex[1]].posX = D_80070760[angle].x << 12;
+        g_fieldActors[g_fieldContext.entityIndex[1]].posY = D_80070760[angle].y << 12;
+        g_fieldActors[g_fieldContext.entityIndex[1]].posZ = D_80070760[angle].z << 12;
         g_fieldActors[g_fieldContext.entityIndex[1]].triIdx = D_80070760[angle].unk6;
         g_fieldActors[g_fieldContext.entityIndex[1]].unk258 = D_80070760[angle].unk8;
     }

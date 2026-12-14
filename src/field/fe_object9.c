@@ -133,17 +133,17 @@ void func_800BB6C8(void) {
     FieldContext *src = &g_fieldContext;
 
     dst->dialogStateMirror = src->dialogState;
-    dst->fieldDC           = src->dialogCount;
-    dst->fieldDA           = src->dialogTimer;
-    dst->fieldDE           = src->field_0x10E;
-    dst->fieldE0           = src->field_0x110;
-    dst->fieldE2           = src->field_0x112;
-    dst->fieldE4           = src->field_0x114;
-    dst->fieldE6           = src->field_0x116;
-    dst->fieldE8           = src->field_0x118;
-    dst->fieldEA           = src->field_0x11A;
-    dst->fieldEC           = src->field_0x11C;
-    dst->fieldEE           = src->field_0x11E;
+    dst->fieldDC = src->dialogCount;
+    dst->fieldDA = src->dialogTimer;
+    dst->fieldDE = src->field_0x10E;
+    dst->fieldE0 = src->field_0x110;
+    dst->fieldE2 = src->field_0x112;
+    dst->fieldE4 = src->field_0x114;
+    dst->fieldE6 = src->field_0x116;
+    dst->fieldE8 = src->field_0x118;
+    dst->fieldEA = src->field_0x11A;
+    dst->fieldEC = src->field_0x11C;
+    dst->fieldEE = src->field_0x11E;
 }
 
 /**
@@ -157,12 +157,12 @@ void func_800BB6C8(void) {
  */
 s32 opHandler_FADEIN(void) {
     D_800DE8D2 = 2;
-    g_fieldContext.dialogState  = 2;
-    g_fieldContext.dialogTimer  = 0xFF;
-    g_fieldContext.dialogCount  = 0x10;
-    g_fieldContext.field_0x10E  = 0xFF;
-    g_fieldContext.field_0x110  = 0xFF;
-    g_fieldContext.field_0x112  = 0xFF;
+    g_fieldContext.dialogState = 2;
+    g_fieldContext.dialogTimer = 0xFF;
+    g_fieldContext.dialogCount = 0x10;
+    g_fieldContext.field_0x10E = 0xFF;
+    g_fieldContext.field_0x110 = 0xFF;
+    g_fieldContext.field_0x112 = 0xFF;
     func_800BB6C8();
     return 2;
 }
@@ -481,7 +481,7 @@ s32 opHandler_SETMESSPEED(ScriptContext *context) {
  * matching the target's register allocation.
  */
 s32 opHandler_MESW(ScriptContext *context) {
-    s32 val1   = context->stack[(s8)context->stackPtr];
+    s32 val1 = context->stack[(s8)context->stackPtr];
     s32 dialogIdx = context->stack[(s8)context->stackPtr - 1];
 
     if ((context->activeMask >> context->scriptSlot) & 1) {
@@ -543,7 +543,7 @@ void func_800BC12C(s32 idx, s32 val, u16 *src) {
  */
 s32 opHandler_MES(ScriptContext *context) {
     u8 buf[8];
-    s32 val1   = context->stack[(s8)context->stackPtr];
+    s32 val1 = context->stack[(s8)context->stackPtr];
     s32 dialogIdx = context->stack[(s8)context->stackPtr - 1];
     u8 *data;
 
@@ -608,8 +608,8 @@ s32 opHandler_AMESW(ScriptContext *context) {
 
     dialogIdx = context->stack[(s8)context->stackPtr - 3];
     textIdx = context->stack[(s8)context->stackPtr - 2];
-    buf.x   = (u16)context->stack[(s8)context->stackPtr - 1];
-    buf.y   = (u16)context->stack[(s8)context->stackPtr];
+    buf.x = (u16)context->stack[(s8)context->stackPtr - 1];
+    buf.y = (u16)context->stack[(s8)context->stackPtr];
 
     if ((context->activeMask >> context->scriptSlot) & 1) {
         if ((g_fieldVars->dialogStartMask >> dialogIdx) & 1) {
@@ -653,8 +653,8 @@ s32 opHandler_AMES(ScriptContext *context) {
 
     dialogIdx = context->stack[(s8)context->stackPtr - 3];
     textIdx = context->stack[(s8)context->stackPtr - 2];
-    buf.x   = (u16)context->stack[(s8)context->stackPtr - 1];
-    buf.y   = (u16)context->stack[(s8)context->stackPtr];
+    buf.x = (u16)context->stack[(s8)context->stackPtr - 1];
+    buf.y = (u16)context->stack[(s8)context->stackPtr];
 
     if ((g_fieldVars->dialogStartMask >> dialogIdx) & 1) {
         return 5;
@@ -694,8 +694,8 @@ s32 opHandler_RAMESW(ScriptContext *context) {
     u8 *data;
     s32 dims;
 
-    buf.y   = POP(context);
-    buf.x   = POP(context);
+    buf.y = POP(context);
+    buf.x = POP(context);
     textIdx = POP(context);
     dialogIdx = POP(context);
 
@@ -745,10 +745,10 @@ s32 opHandler_ASK(Actor *actor) {
     s32 r;
     s32 state;
 
-    paramV  = actor->context.stack[(s8)actor->context.stackPtr];
-    paramW  = actor->context.stack[(s8)actor->context.stackPtr - 1];
-    paramZ  = actor->context.stack[(s8)actor->context.stackPtr - 2];
-    paramY  = actor->context.stack[(s8)actor->context.stackPtr - 3];
+    paramV = actor->context.stack[(s8)actor->context.stackPtr];
+    paramW = actor->context.stack[(s8)actor->context.stackPtr - 1];
+    paramZ = actor->context.stack[(s8)actor->context.stackPtr - 2];
+    paramY = actor->context.stack[(s8)actor->context.stackPtr - 3];
     textIdx = actor->context.stack[(s8)actor->context.stackPtr - 4];
     dialogIdx = actor->context.stack[(s8)actor->context.stackPtr - 5];
 
@@ -826,10 +826,10 @@ s32 opHandler_AASK(Actor *actor) {
 
     buf.y = *(u16 *)&actor->context.stack[actor->context.stackPtr];
     buf.x = *(u16 *)&actor->context.stack[actor->context.stackPtr - 1];
-    paramV  = actor->context.stack[actor->context.stackPtr - 2];
-    paramW  = actor->context.stack[actor->context.stackPtr - 3];
-    paramZ  = actor->context.stack[actor->context.stackPtr - 4];
-    paramY  = actor->context.stack[actor->context.stackPtr - 5];
+    paramV = actor->context.stack[actor->context.stackPtr - 2];
+    paramW = actor->context.stack[actor->context.stackPtr - 3];
+    paramZ = actor->context.stack[actor->context.stackPtr - 4];
+    paramY = actor->context.stack[actor->context.stackPtr - 5];
     textIdx = actor->context.stack[actor->context.stackPtr - 6];
     dialogIdx = actor->context.stack[actor->context.stackPtr - 7];
 
@@ -1021,7 +1021,7 @@ s32 opHandler_DISPBAR(ScriptContext *context) {
     buf[1] = v5;
     showGauge(idx & 1, v4, buf, v3, v2, v1);
 
-    D_80085398[idx].flag   = 1;
+    D_80085398[idx].flag = 1;
     D_80085398[idx].fieldE = v6;
     D_80085398[idx].fieldC = v5;
     D_80085398[idx].fieldA = v4;
@@ -1054,7 +1054,7 @@ s32 opHandler_BROKEN(ScriptContext *context) {
     buf[1] = v5;
     showGaugeFull(idx & 1, v4, buf, v3, v2, v1, v0);
 
-    D_80085398[idx].flag   = 2;
+    D_80085398[idx].flag = 2;
     D_80085398[idx].fieldE = v6;
     D_80085398[idx].fieldC = v5;
     D_80085398[idx].fieldA = v4;

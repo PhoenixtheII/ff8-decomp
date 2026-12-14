@@ -564,7 +564,7 @@ void func_800BE4D8(s32 *a, s32 *b, s32 t, s32 *out) {
  * the equivalent rotation into @p out:
  *  - @c out->vx (pitch) = @c ratan2(-vy, @c sqrt(vz*vz + vx*vx))
  *  - @c out->vy (yaw)   = @c ratan2(vx, vz)
- *  - @c out->vz         = @c 0
+ *  - @c out->vz = @c 0
  *
  * Uses the PsyQ GTE helpers @c SquareRoot0 (integer sqrt) and
  * @c ratan2 (returns an angle in the standard PSX 0x1000 = full-circle
