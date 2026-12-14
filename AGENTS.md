@@ -31,6 +31,24 @@ By default only the effect overlays listed in `EFFECTS` in the Makefile are buil
 start on a new effect overlay, add it to that list. A change to anything every effect overlay
 includes (battle or effect headers) needs `make verify EFFECTS=all`.
 
+## Backlog and trackers
+
+Every function that is not decompiled yet sits in `src/` as one line of raw machine code,
+`__asm__(".globl func_XXXXXXXX\n\t.word …")`. It keeps that binary byte-exact until a C
+version compiles to the same words, at which point the blob is deleted. `make verify` compares
+whole-binary SHA1s, so blobs never show up in it: they are a pass, not a report. Progress is
+tracked elsewhere:
+
+- `python3 tools/blob_ledger.py --refresh` indexes every blob under `src/` into
+  `docs/blob_ledger.json`, one record per signature family (status queued/attempted/blocked/
+  converted, copy count across overlays, best verified raw diff). This is the durable backlog;
+  scratch under `permuter/` and `build/` is gitignored and lost on clean.
+- `python3 tools/list_nonmatching.py` lists unmatched functions from `asm/**/nonmatchings/*.s`.
+  That tree is empty unless a fresh `make split` repopulates it, so the ledger over `src/` is the
+  authoritative count of what is left.
+- Not work items, do not count them as blobs: `extern u32 D_… __asm__("D_…");` alias tags on
+  data, and the `__asm__ volatile(…)` register-barrier statements in the battle code.
+
 ## Layout
 
 - `config/ff8.yaml`: the splat config for every binary. Segment and section layout belongs
