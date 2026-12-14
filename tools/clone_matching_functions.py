@@ -172,7 +172,7 @@ def normalize_blob(words: list[str]) -> tuple[tuple[str, ...], list[Reloc]]:
 
 def parse_blobs(root: Path) -> list[Blob]:
     blobs: list[Blob] = []
-    for path in sorted((root / 'src' / 'effect').glob('*.c')):
+    for path in sorted((root / 'src').rglob('*.c')):
         text = path.read_text(errors='replace')
         rel = path.relative_to(root).as_posix()
         for m in ASM_STRING_RE.finditer(text):
