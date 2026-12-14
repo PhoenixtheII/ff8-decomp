@@ -92,8 +92,8 @@ s32 func_800CD35C(ParticleEntry *p) {
 
     prim = (BattleEffectPrim *)func_800B3698(0x58);
     prim->dispatch = (s32 *)func_800C6B1C(4);
-    prim->cmd      = 0x3867;
-    prim->flags    = 0x230;
+    prim->cmd = 0x3867;
+    prim->flags = 0x230;
 
     if ((s16)p->frame >= 8) {
         prim->bgB = 0;
@@ -178,8 +178,8 @@ s32 func_800CDF3C(ParticleEntry *p) {
 
     prim = (BattleEffectPrim *)func_800B3698(0x58);
     prim->dispatch = (s32 *)func_800C6B1C(3);
-    prim->cmd      = p->cmdWord;
-    prim->flags    = 0x233;
+    prim->cmd = p->cmdWord;
+    prim->flags = 0x233;
 
     if ((s16)p->frame >= 4) {
         prim->bgB = 0;
@@ -193,8 +193,8 @@ s32 func_800CDF3C(ParticleEntry *p) {
     func_800B36B8(0x58);
 
     if (!(D_800EEC5C & BATTLE_STATE_UNK001)) {
-        p->sizeX    = p->sizeX + p->sizeXVel;
-        p->sizeY    = p->sizeY + p->sizeYVel;
+        p->sizeX = p->sizeX + p->sizeXVel;
+        p->sizeY = p->sizeY + p->sizeYVel;
         p->sizeYVel = p->sizeYVel - p->sizeYVel / 3;
         {
             u32 newFrame = p->frame + 1;

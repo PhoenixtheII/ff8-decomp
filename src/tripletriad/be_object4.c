@@ -1467,7 +1467,7 @@ void *func_800A3D2C(void *otBase, void *pkt, s32 x, s32 y, s32 cardImg, s32 col)
         return pkt;
     }
 
-    for (;;) {
+    while (1) {
         ch = *str++;
         if (ch == 2) { /* newline: carriage-return x, drop one 16px row */
             x = startX;

@@ -1540,8 +1540,8 @@ __asm__(".globl func_801A69D8\nfunc_801A69D8:\n\t.word 0x27BDFFC0\n\t.word 0xAFB
 
 void func_801A6D68(void *arg0, s32 arg1, void *arg2, void *arg3) {
     u8 *holder = (u8 *)arg0;
-    u8 *base   = *(u8 **)(holder + 0x04);
-    u8 *list   = *(u8 **)base;
+    u8 *base = *(u8 **)(holder + 0x04);
+    u8 *list = *(u8 **)base;
     u8 *base10 = list + 0x10;
     u8 *entry;
     s32 index = arg1;

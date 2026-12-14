@@ -158,11 +158,11 @@ s32 getScrollState(s8 cmd, s32 *outBankSel, s32 *outReady, s32 *outLimit, s32 *o
         table = (bankSel == 0) ? (s32)D_8005F388 : (s32)D_80063388;
     }
 
-    if (outLimit)   *outLimit   = limit;
+    if (outLimit)   *outLimit = limit;
     if (outBankSel) *outBankSel = bankSel;
-    if (outReady)   *outReady   = set;
-    if (outTable)   *outTable   = table;
-    if (outSpan)    *outSpan    = span;
+    if (outReady)   *outReady = set;
+    if (outTable)   *outTable = table;
+    if (outSpan)    *outSpan = span;
     return base;
 }
 
@@ -190,16 +190,16 @@ s32 lookupScrollBounds(s8 cmd, s32 *outBase, s32 *outLimit, s32 *outSpan, s32 *o
 
     if ((cmd == 0x29 && vehicle != VEHICLE_CHOCOBO && vehicle != VEHICLE_RAGNAROK) ||
         (((u32)vehicle < 0xA || vehicle == 0x80 || vehicle == VEHICLE_BALAMB_GARDEN) && (cmd == 0x59 || cmd == 0x51))) {
-        if (outBase)  *outBase  = D_800C9E68;
+        if (outBase)  *outBase = D_800C9E68;
         if (outLimit) *outLimit = D_800C97EC;
-        if (outSpan)  *outSpan  = D_800C97EC - D_800C9E68;
-        if (outFlag)  *outFlag  = 1;
+        if (outSpan)  *outSpan = D_800C97EC - D_800C9E68;
+        if (outFlag)  *outFlag = 1;
         ret = 1;
     } else if (cmd == 0x18) {
-        if (outBase)  *outBase  = D_800C9E70;
+        if (outBase)  *outBase = D_800C9E70;
         if (outLimit) *outLimit = D_800C97F0;
-        if (outSpan)  *outSpan  = D_800C97F0 - D_800C9E70;
-        if (outFlag)  *outFlag  = 0;
+        if (outSpan)  *outSpan = D_800C97F0 - D_800C9E70;
+        if (outFlag)  *outFlag = 0;
         ret = 1;
     }
     return ret;
@@ -310,13 +310,13 @@ void func_8009D214(s16 xOff, s16 yOff, s16 count, DVECTOR *coords) {
  */
 u8 collectActiveKeyEntries(DVECTOR *out) {
     KeyBuffer *buf = D_800C9880;
-    Entry12 *e   = &buf->entries[0];
+    Entry12 *e = &buf->entries[0];
     Entry12 *end = (Entry12 *)((u8 *)buf + buf->length);
     s32 count = 0;
     u8  keyOut;
 
     while (e < end) {
-        u32 *t   = D_800C9728;
+        u32 *t = D_800C9728;
         u8  *rec = (u8 *)t + t[e->key];
         if (rec[0] != 0) {
             D_800C4DA0 = e->val0 >> 1;
@@ -689,7 +689,7 @@ Entry12 *func_8009DA54(u8 key) {
  * @note Exact transition-code semantics are inferred.
  */
 s32 pickAudioTransition(s32 mapId, s32 cmd) {
-    s32 cur  = g_fieldVars->audioChannel0State;
+    s32 cur = g_fieldVars->audioChannel0State;
     s32 same = (cmd == cur);
 
     if (cmd == 0)      return -1;
@@ -1657,8 +1657,8 @@ void setupWorldMapView(VECTOR *pos, WorldView *proj, WorldView *view) {
     D_800C4D30 = func_800A009C(D_800C4D38, D_800C4D3C);
     func_8009FF70(D_800C4D38, D_800C4D3C, (u16 *)view);
     view->scroll = func_800A0000(D_800C4D38, D_800C4D3C, proj->unk02);
-    view->flag   = 0;
-    proj->flag   = 0;
+    view->flag = 0;
+    proj->flag = 0;
     proj->scroll = 0;
     SetGeomScreen(D_800C9730);
 }

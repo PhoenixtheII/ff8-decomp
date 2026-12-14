@@ -217,7 +217,7 @@ void func_801B2730__impl(u8 *arg0) {
     if (count > 0) {
         entry = base + 0xC;
         REGALLOC_BARRIER(base);
-        for (;;) {
+        while (1) {
             COPY_V(state, entry, -4, 0x5b, 0x58, 0x5f, 0x5c);
             COPY_V(state, entry, -2, 0x6b, 0x68, 0x6f, 0x6c);
             COPY_V(state, entry, 0, 0x7b, 0x78, 0x7f, 0x7c);
@@ -321,7 +321,7 @@ void func_801B29F0__impl(u8 *arg0) {
         v1p = state + 0x68;
         entry = base + 0xC;
         REGALLOC_BARRIER(base);
-        for (;;) {
+        while (1) {
             COPY_V(state, entry, -4, 0x5b, 0x58, 0x5f, 0x5c);
             COPY_V(state, entry, -2, 0x6b, 0x68, 0x6f, 0x6c);
             COPY_V(state, entry, 0, 0x7b, 0x78, 0x7f, 0x7c);
@@ -719,8 +719,8 @@ __asm__(".globl func_801B5608\nfunc_801B5608:\n\t.word 0x27BDFFC0\n\t.word 0xAFB
 
 void func_801B5998(void *arg0, s32 arg1, void *arg2, void *arg3) {
     u8 *holder = (u8 *)arg0;
-    u8 *base   = *(u8 **)(holder + 0x04);
-    u8 *list   = *(u8 **)base;
+    u8 *base = *(u8 **)(holder + 0x04);
+    u8 *list = *(u8 **)base;
     u8 *base10 = list + 0x10;
     u8 *entry;
     s32 index = arg1;

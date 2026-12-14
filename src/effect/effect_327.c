@@ -267,7 +267,7 @@ void func_80190DE0(u8 *arg0) {
     if (count > 0) {
         entry = base + 0xC;
         REGALLOC_BARRIER(base);
-        for (;;) {
+        while (1) {
             COPY_V(state, entry, -4, 0x5b, 0x58, 0x5f, 0x5c);
             COPY_V(state, entry, -2, 0x6b, 0x68, 0x6f, 0x6c);
             COPY_V(state, entry, 0, 0x7b, 0x78, 0x7f, 0x7c);
@@ -366,7 +366,7 @@ void func_801910A0(u8 *arg0) {
         v1p = state + 0x68;
         entry = base + 0xC;
         REGALLOC_BARRIER(base);
-        for (;;) {
+        while (1) {
             COPY_V(state, entry, -4, 0x5b, 0x58, 0x5f, 0x5c);
             COPY_V(state, entry, -2, 0x6b, 0x68, 0x6f, 0x6c);
             COPY_V(state, entry, 0, 0x7b, 0x78, 0x7f, 0x7c);

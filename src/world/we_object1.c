@@ -492,7 +492,7 @@ void func_8009A4DC(s32 count) {
     s32 i;
 
     quad = (D_800D244C == &D_800CA040) ? D_800C89A8 : D_800C86A8;
-    tp   = (D_800D244C == &D_800CA040) ? &D_800C8CA8[1] : D_800C8CA8;
+    tp = (D_800D244C == &D_800CA040) ? &D_800C8CA8[1] : D_800C8CA8;
     for (i = 0; i < count; i++) {
         new_var = 0;
         setlen(quad, 5);

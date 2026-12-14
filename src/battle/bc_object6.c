@@ -183,7 +183,7 @@ __asm__(".section .rodata\n\t.align 3\n\tjtbl_80098F90:\n\t.word .L800ABE28\n\t.
  */
 s32 func_800ACED4(s32 arg0) {
     s32 status = D_800ED148.entities[arg0].status;
-    s32 flags  = D_800ED148.entities[arg0].flags;
+    s32 flags = D_800ED148.entities[arg0].flags;
 
     if ((status & 5) || (flags & 0x4009)) {
         return 0;
@@ -208,7 +208,7 @@ s32 func_800ACED4(s32 arg0) {
  */
 s32 func_800ACF2C(s32 arg0) {
     s32 status = D_800ED148.entities[arg0].status;
-    s32 flags  = D_800ED148.entities[arg0].flags;
+    s32 flags = D_800ED148.entities[arg0].flags;
     
     if ((status & 0x25) || (flags & 9)) {
         return 0;
@@ -1183,7 +1183,7 @@ void func_800AEF34(s32 arg0) {
 
     if ((temp_s1->unk14D >= func_8009B15C()) && (D_800ED148.unk12FA < 24)) {
         result = func_800AEEAC();
-        g_battleChars.unk5E0[D_800ED148.unk12FA].unk0   = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk0;
+        g_battleChars.unk5E0[D_800ED148.unk12FA].unk0 = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk0;
         g_battleChars.unk5E0[D_800ED148.unk12FA++].unk1 = temp_s1->unk104[2][D_800EE9E8.subEntries[arg0 - 3].unk46].sub[result].unk1;
     } 
 }
@@ -1211,7 +1211,7 @@ s32 func_800AF134(s32 arg0, u8* arg1, u8* arg2, s32 arg3) {
     s32 result;
     
     temp_s1 = *D_800ED148.entities[arg0].entityData;
-    result  = temp_s1->unk14C;
+    result = temp_s1->unk14C;
     
     if (result != 0) {
         if (func_8009B15C() <= (result + (arg3 / 2))) {

@@ -352,7 +352,7 @@ void func_800BD9C4(FieldFrameBuf *frame) {
     if (g_cdReadState.flags & 1) return;
 
     func_800BD804(g_fieldContext.fieldStepDelta);
-    g_fieldVars->gilMirror      = g_gameState.mainData.party.gil;
+    g_fieldVars->gilMirror = g_gameState.mainData.party.gil;
     g_fieldVars->dreamGilMirror = g_gameState.mainData.party.dreamGil;
     g_fieldContext.menuArg = g_fieldVars->menuArgs;
 

@@ -165,7 +165,7 @@ void func_801A03DC(void) {
     i = 0;
     q = ((u8 *)D_801AFED4);
     i = 0;
-    for (;;) {
+    while (1) {
         if (*(u16 *)p & 2) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= 4;
@@ -204,7 +204,7 @@ void func_801A0498(void) {
     base = (u8 *)D_800EF2D0;
     p = base + 0x1D4;
     q = (u8 *)D_801AFED4 + 0xC;
-    for (;;) {
+    while (1) {
         if (*(u16 *)p & BATTLE_SLOT_FLAG_UNK02) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= BATTLE_SLOT_FLAG_UNK04;
@@ -242,7 +242,7 @@ void func_801A0564(void) {
     i = 0;
     p = ((u8 *)D_800EF2D0);
     q = ((u8 *)D_801AFED4);
-    for (;;) {
+    while (1) {
         if (*(u16 *)p & 2) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= 4;

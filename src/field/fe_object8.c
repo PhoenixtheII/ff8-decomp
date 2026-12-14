@@ -553,17 +553,17 @@ s32 opHandler_DIR(Actor *actor) {
  */
 s32 opHandler_DIRP(Actor *actor) {
     if ((actor->context.activeMask >> actor->context.scriptSlot) & 1) {
-        actor->msgActive    = 1;
-        actor->msgState     = 0;
-        actor->windowId     = 0;
+        actor->msgActive = 1;
+        actor->msgState = 0;
+        actor->windowId = 0;
         actor->moveSpeed = 0;
         actor->msgTextPtr = actor->context.stack[(s8)actor->context.stackPtr - 2] << 12;
-        actor->msgPosX    = actor->context.stack[(s8)actor->context.stackPtr - 1] << 12;
-        actor->msgPosY    = actor->context.stack[(s8)actor->context.stackPtr]     << 12;
+        actor->msgPosX = actor->context.stack[(s8)actor->context.stackPtr - 1] << 12;
+        actor->msgPosY = actor->context.stack[(s8)actor->context.stackPtr]     << 12;
         return 1;
     }
-    actor->msgState     = 2;
-    actor->msgActive    = 0;
+    actor->msgState = 2;
+    actor->msgActive = 0;
     actor->context.stackPtr    -= 3;
     actor->moveSpeed = actor->baseMoveSpeed;
     return 2;

@@ -116,7 +116,7 @@ void func_800AB540(s32 screenX, s32 screenY, s32 mode) {
             slot->v1 = 0x90; slot->v0 = 0x90;
             slot->v3 = 0x9F; slot->v2 = 0x9F;
             slot->tpage = 0x0D;
-            slot->clut  = 0x383C;
+            slot->clut = 0x383C;
         } else {
             /* Yaw-1 (alternate) icon: fixed bright frame. */
             slot->u2 = 0xF0; slot->u0 = 0xF0;
@@ -124,7 +124,7 @@ void func_800AB540(s32 screenX, s32 screenY, s32 mode) {
             slot->v1 = 0x70; slot->v0 = 0x70;
             slot->v3 = 0x7F; slot->v2 = 0x7F;
             slot->tpage = 0x2D;
-            slot->clut  = 0x383B;
+            slot->clut = 0x383B;
         }
 
         *(s32 *)&slot->x0 = *(s32 *)&corners[0];
@@ -364,7 +364,7 @@ void func_800ABD54(void) {
         p->v3 = 0x9F;
         p->v2 = 0x9F;
         p->tpage = 0x000D;
-        p->clut  = 0x3835;
+        p->clut = 0x3835;
         p++;
     } while (i < 2);
 }
@@ -524,10 +524,10 @@ s32 func_800AC0A0(s32 type, VECTOR *pos, SVECTOR *vec, u16 flags) {
     }
     if (slot >= &D_800D9CB0[64]) return;
 
-    slot->kind  = (u8)type;
+    slot->kind = (u8)type;
     slot->count = 0;
     slot->limit = kp->limit;
-    slot->scale  = 0x1000;
+    slot->scale = 0x1000;
     slot->pos.vx = pos->vx;
     slot->pos.vy = pos->vy;
     slot->pos.vz = pos->vz;
@@ -813,7 +813,7 @@ void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg,
     gte_stlvnl(&sq);
 
     distFull = SquareRoot0(sq.vx + sq.vy + sq.vz);
-    distXZ   = SquareRoot0(sq.vx + sq.vz);
+    distXZ = SquareRoot0(sq.vx + sq.vz);
 
     angles.vx = ratan2(-delta.vy, distXZ);
     angles.vy = ratan2(delta.vx, delta.vz);
@@ -841,7 +841,7 @@ void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg,
 
     func_800ACC68(&m, &angles, &rotBuf[0], &offset);
 
-    if (outMat   ) *outMat    = m;
+    if (outMat   ) *outMat = m;
     if (outAngles) *outAngles = angles;
     if (outOffset) *outOffset = offset;
     if (outRotBuf) *outRotBuf = rotBuf[0];
@@ -870,10 +870,10 @@ void func_800AC778(VECTOR *posA, VECTOR *posB, s16 angleArg,
  *       93.23%.
  */
 void func_800AC9F4(SVECTOR *out, s16 x, s16 z) {
-    s32 first  = func_800A4700(z, x);
+    s32 first = func_800A4700(z, x);
     s32 second = func_800A475C(z, x);
-    s32 vx     = (s16)first  * WORLD_TILE_SIZE;
-    s32 vz     = -((s16)second * WORLD_TILE_SIZE);
+    s32 vx = (s16)first  * WORLD_TILE_SIZE;
+    s32 vz = -((s16)second * WORLD_TILE_SIZE);
     out->vx = vx;
     out->vy = 0;
     out->vz = vz;

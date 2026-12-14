@@ -263,16 +263,16 @@ s32 drawBoardElements(void) {
 
                 /* DR_TPAGE + SPRT: a 15x15 element icon from a 4-wide texture
                    atlas, neutral tint, UV scrolled by the frame counter. */
-                prim->tag      = 0x05000000;
+                prim->tag = 0x05000000;
                 prim->tpageCmd = 0xE100060C;
-                prim->clut     = (bit + 0xE1) << 6;
-                prim->sprtCmd  = 0x66808080;
-                prim->x0       = pixelX;
-                prim->y0       = pixelY;
-                prim->u0       = ((bit % 4) << 6) + ((g_tripleTriadFrameCount << 2) & 0x30);
-                prim->v0       = ((bit / 4) << 4) + 0x10;
-                prim->h        = 15;
-                prim->w        = 15;
+                prim->clut = (bit + 0xE1) << 6;
+                prim->sprtCmd = 0x66808080;
+                prim->x0 = pixelX;
+                prim->y0 = pixelY;
+                prim->u0 = ((bit % 4) << 6) + ((g_tripleTriadFrameCount << 2) & 0x30);
+                prim->v0 = ((bit / 4) << 4) + 0x10;
+                prim->h = 15;
+                prim->w = 15;
 
                 AddPrim(&g_otBase[27], prim);
                 prim++;
@@ -326,17 +326,17 @@ s32 drawScoreDigits(void) {
     prim = (TripleTriadCellPrim *)g_primCursor;
 
     for (i = 0; i < 2; i++) {
-        prim->tag      = 0x05000000;
+        prim->tag = 0x05000000;
         prim->tpageCmd = 0xE100060C;
-        prim->sprtCmd  = 0x64808080;
+        prim->sprtCmd = 0x64808080;
         if (!(i & 1)) prim->x0 = 40;
         else          prim->x0 = 320;
-        prim->y0       = 192;
-        prim->u0       = (cnt[i & 1] * 3 * 8) - 24;
-        prim->v0       = 0x30;
-        prim->clut     = 0x3A40;
-        prim->h        = 24;
-        prim->w        = 24;
+        prim->y0 = 192;
+        prim->u0 = (cnt[i & 1] * 3 * 8) - 24;
+        prim->v0 = 0x30;
+        prim->clut = 0x3A40;
+        prim->h = 24;
+        prim->w = 24;
 
         AddPrim(&g_otBase[4], prim);
         prim++;

@@ -71,8 +71,8 @@ __asm__(".globl func_800BAC84\nfunc_800BAC84:\n\t.word 0x27BDFF38\n\t.word 0xAFB
  *
  *           if (D_800DBFA8 > 0) {
  *               u8 *itemName = D_800DCC78;
- *               u8 *qtyStr   = D_800DCCF8;
- *               u8 *msgBuf   = D_800DCB78;
+ *               u8 *qtyStr = D_800DCCF8;
+ *               u8 *msgBuf = D_800DCB78;
  *               TemplateTable *tpl;
  *               u8 *src;
  *               s32 j;
@@ -150,7 +150,7 @@ void func_800BBD74(ParticleSource *src, s32 visRange) {
 
     worldCam = D_800C97F4;
     localPos = src->pos;
-    dx       = ((u16) D_800C97F4) - (u16)src->pos.vy;
+    dx = ((u16) D_800C97F4) - (u16)src->pos.vy;
     localPos.vy = worldCam;
     if ((func_8009CC3C() + (dx >> 2)) >= visRange) return;
     absdx = (dx >= 0) ? dx : -dx;
@@ -296,7 +296,7 @@ void func_800BC09C(ParticleSource *src) {
  *
  *         memset(&offset, 0, sizeof(offset));
  *         offset.vx = (s16)D_800C5C44[(kind - 0x40) * 4] >> 1;
- *         localOff  = offset;
+ *         localOff = offset;
  *
  *         RotMatrix(angles, &rotation);
  *         gte_SetRotMatrix(&rotation);
@@ -320,7 +320,7 @@ void func_800BC09C(ParticleSource *src) {
  *             | ((u32)glyph->keyHi  << 16);
  *         if (lookupKey(key) == 0) return 0;
  *
- *         angle   = ratan2(-dy, offset.vx);
+ *         angle = ratan2(-dy, offset.vx);
  *         clamped = angle >> 1;
  *         if      (clamped < -0x80) clamped = -0x80;
  *         else if (clamped >  0x80) clamped =  0x80;

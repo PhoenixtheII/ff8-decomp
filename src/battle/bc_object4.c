@@ -663,11 +663,11 @@ s32 func_800A7154(s32 arg0) {
  * @param slot Battle slot to clear.
  */
 void func_800A7188(BattleEntity* arg0) {
-    arg0->unk8A    = 0;
-    arg0->unk89    = 0;
-    arg0->unk88    = 0;
+    arg0->unk8A = 0;
+    arg0->unk89 = 0;
+    arg0->unk88 = 0;
     arg0->trigType = 0;
-    arg0->trigKey  = 0;
+    arg0->trigKey = 0;
 }
 
 /**
@@ -1302,13 +1302,13 @@ void func_800A84CC(s32 arg0) {
     s32 i;
     BattleEntity* temp_v0 = &D_800ED148.entities[arg0];
     
-    temp_v0->comFileId    = 255;
+    temp_v0->comFileId = 255;
     temp_v0->controlFlags = 0;
     temp_v0->unkB8[1]     = 0;
     temp_v0->unkB8[0]     = 0;
-    temp_v0->hpDisplay    = 0;
-    temp_v0->crisisLevel  = 0;
-    temp_v0->unkCC        = 0;
+    temp_v0->hpDisplay = 0;
+    temp_v0->crisisLevel = 0;
+    temp_v0->unkCC = 0;
     temp_v0->status      |= 1;
     
     for (i = 0; i < 16; i++) {
@@ -1356,7 +1356,7 @@ void func_800A864C(void) {
 
     for (i = 0; i < 32; i++) {
         D_800EE9E8.animSlots[i].value = 0;
-        D_800EE9E8.animSlots[i].id    = 0;
+        D_800EE9E8.animSlots[i].id = 0;
     }
 
     for (i = 0; i < 198; i++) {

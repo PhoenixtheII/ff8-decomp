@@ -163,7 +163,7 @@ void func_801A03A4(void) {
     i = 0;
     q = ((u8 *)D_801AF214);
     i = 0;
-    for (;;) {
+    while (1) {
         if (*(u16 *)p & 2) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= 4;
@@ -202,7 +202,7 @@ void func_801A0460(void) {
     base = (u8 *)D_800EF2D0;
     p = base + 0x1D4;
     q = (u8 *)D_801AF214 + 0x0C;
-    for (;;) {
+    while (1) {
         if (*(u16 *)p & 2) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= 4;
@@ -244,7 +244,7 @@ void func_801A052C(void) {
     i = 0;
     p = ((u8 *)D_800EF2D0);
     q = ((u8 *)D_801AF214);
-    for (;;) {
+    while (1) {
         if (*(u16 *)p & 2) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= 4;
@@ -327,7 +327,7 @@ void func_801A06C4(s16 arg0) {
     v = arg0;
     p = (u8 *)D_800EF2D0;
     q = (u8 *)D_801AF214;
-    for (;;) {
+    while (1) {
         if ((i != v) && (*(u16 *)p & 2)) {
             *(u32 *)(q + 0x20) = *(u16 *)p;
             *(u16 *)p |= 4;

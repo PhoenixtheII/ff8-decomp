@@ -106,7 +106,7 @@ next_string:
     src = nextMessageLine(src);
     pos = buf;
 
-    for (;;) {
+    while (1) {
         ch = *pos++;
         if (ch == 1 || ch == 7 || ch == 0) {
             goto end;

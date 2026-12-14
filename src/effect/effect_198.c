@@ -1284,8 +1284,8 @@ void func_801A3864(u16 *arg0) {
 
 void func_801A3888(void *arg0, s32 arg1, void *arg2, void *arg3) {
     u8 *holder = (u8 *)arg0;
-    u8 *base   = *(u8 **)(holder + 0x04);
-    u8 *list   = *(u8 **)base;
+    u8 *base = *(u8 **)(holder + 0x04);
+    u8 *list = *(u8 **)base;
     u8 *base10 = list + 0x10;
     u8 *entry;
     s32 index = arg1;
